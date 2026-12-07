@@ -1,5 +1,5 @@
 // End to end: a share is encrypted the way passwords-droid makes one (age v1
-// binary, X25519, to a fresh identity), served from shares/<id>.age, and
+// binary, X25519, to a fresh identity), served from s/<id>.age, and
 // opened through app.js in the page from index.html.
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -78,7 +78,7 @@ describe("the share page", () => {
   it("decrypts a share made with typage and clears the key from the address", async () => {
     const id = newId();
     const { identity, ciphertext } = await typageShare(SECRET);
-    served.set(`${location.origin}/share/shares/${id}.age`, ciphertext);
+    served.set(`${location.origin}/share/s/${id}.age`, ciphertext);
 
     await openLink(`${id}.${identity}`);
 
@@ -86,14 +86,14 @@ describe("the share page", () => {
     expect(document.getElementById("secret").textContent).toBe(SECRET);
     expect(location.hash).toBe("");
     expect(location.href).not.toContain("AGE-SECRET-KEY");
-    expect(fetch).toHaveBeenCalledWith(`${location.origin}/share/shares/${id}.age`, expect.any(Object));
+    expect(fetch).toHaveBeenCalledWith(`${location.origin}/share/s/${id}.age`, expect.any(Object));
     expect(String(fetch.mock.calls[0][0])).not.toContain("AGE-SECRET-KEY");
   });
 
   it.skipIf(!hasAge)("decrypts a share made with the age CLI", async () => {
     const id = newId();
     const { identity, ciphertext } = cliShare(SECRET);
-    served.set(`${location.origin}/share/shares/${id}.age`, ciphertext);
+    served.set(`${location.origin}/share/s/${id}.age`, ciphertext);
 
     await openLink(`${id}.${identity}`);
 
@@ -114,7 +114,7 @@ describe("the share page", () => {
     const id = newId();
     const { ciphertext } = await typageShare(SECRET);
     const other = await typageShare(SECRET);
-    served.set(`${location.origin}/share/shares/${id}.age`, ciphertext);
+    served.set(`${location.origin}/share/s/${id}.age`, ciphertext);
 
     await openLink(`${id}.${other.identity}`);
 
@@ -141,7 +141,7 @@ describe("the share page", () => {
   it("keeps the secret blurred until Reveal, and copies it", async () => {
     const id = newId();
     const { identity, ciphertext } = await typageShare(SECRET);
-    served.set(`${location.origin}/share/shares/${id}.age`, ciphertext);
+    served.set(`${location.origin}/share/s/${id}.age`, ciphertext);
     const writeText = vi.fn(async () => {});
     vi.stubGlobal("navigator", { clipboard: { writeText } });
 

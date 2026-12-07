@@ -1,7 +1,7 @@
 import { Decrypter } from "./vendor/age-encryption-0.3.1.js";
 
 /** Where the shares live, relative to this page. */
-export const SHARES = "shares/";
+export const SHARES = "s/";
 
 // <id>.<identity>: 16 random bytes in lower-case hex, then an age X25519
 // identity in upper case, as age-keygen prints it (bech32, so no 1, B, I or O

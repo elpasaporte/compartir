@@ -36,9 +36,9 @@ describe("parseLink", () => {
 });
 
 describe("shareUrl", () => {
-  it("puts the share in shares/ next to the page", () => {
-    expect(shareUrl(ID, "https://example.org/share/")).toBe(`https://example.org/share/shares/${ID}.age`);
-    expect(shareUrl(ID, "https://example.org/share/index.html")).toBe(`https://example.org/share/shares/${ID}.age`);
+  it("puts the share in s/ next to the page", () => {
+    expect(shareUrl(ID, "https://example.org/share/")).toBe(`https://example.org/share/s/${ID}.age`);
+    expect(shareUrl(ID, "https://example.org/share/index.html")).toBe(`https://example.org/share/s/${ID}.age`);
   });
 });
 

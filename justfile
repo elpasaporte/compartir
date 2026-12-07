@@ -36,10 +36,10 @@ vendor-check: vendor
 # Assemble the files GitHub Pages serves into _site/
 site:
     rm -rf _site
-    mkdir -p _site/vendor _site/shares
+    mkdir -p _site/vendor _site/s
     cp index.html app.js style.css _site/
     cp vendor/age-encryption-*.js vendor/age-encryption-*.LICENSE.txt _site/vendor/
-    find shares -maxdepth 1 -name '*.age' -exec cp {} _site/shares/ \;
+    find s -maxdepth 1 -name '*.age' -exec cp {} _site/s/ \;
 
 # Serve the site on http://localhost:8000
 serve: site
@@ -50,7 +50,7 @@ expire days="7":
     #!/usr/bin/env bash
     set -euo pipefail
     cutoff="$(( $(date +%s) - {{ days }} * 86400 ))"
-    for file in shares/*.age; do
+    for file in s/*.age; do
         [[ -e "$file" ]] || continue
         if (( $(git log -1 --format=%ct -- "$file") < cutoff )); then
             id="$(basename "$file" .age)"

@@ -5,9 +5,9 @@ compartir is the static page on GitHub Pages that opens the one-off share links 
 ## How a share works
 
 1. The phone encrypts the secret with [age](https://age-encryption.org) (age v1 binary, X25519) to a fresh identity made for that share alone.
-2. The phone commits the file to this repository as `shares/<id>.age` with the message `share: add <id>`, where `<id>` is 16 random bytes in lower-case hex.
+2. The phone commits the file to this repository as `s/<id>.age` with the message `share: add <id>`, where `<id>` is 16 random bytes in lower-case hex.
 3. The phone shows the link once: `<page address>#<id>.<AGE-SECRET-KEY-1…>`, with the identity in upper case.
-4. The page reads the fragment, removes it from the address bar and the tab's history, fetches `shares/<id>.age` and decrypts it in the browser with a vendored copy of [typage](https://github.com/FiloSottile/typage). It shows the secret blurred, with Reveal and Copy buttons.
+4. The page reads the fragment, removes it from the address bar and the tab's history, fetches `s/<id>.age` and decrypts it in the browser with a vendored copy of [typage](https://github.com/FiloSottile/typage). It shows the secret blurred, with Reveal and Copy buttons.
 
 A browser never sends the fragment (everything after `#`) to a server, so GitHub stores and serves only ciphertext, and only the holder of the link can read the secret. When the file is gone, because the phone revoked it (`share: revoke <id>`) or it expired, the page says so.
 
@@ -24,7 +24,7 @@ Then open passwords-droid's Settings → Sharing and fill in:
 | Share page address | the Pages address with a trailing slash, for example `https://<owner>.github.io/<repository>/`, or your custom domain |
 | GitHub repository  | `<owner>/<repository>`                                                                                                |
 | Branch             | `main`                                                                                                                |
-| Folder             | `shares` (the app's default is `s`; this page reads `shares/`)                                                        |
+| Folder             | `s` (the app's default)                                                                                               |
 | GitHub token       | the token from step 3 (Save, then Test to see that it may push)                                                       |
 
 passwords-droid builds in no address or repository: every value comes from these settings.

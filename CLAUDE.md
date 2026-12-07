@@ -20,10 +20,10 @@ The justfile calls the binaries in `node_modules/.bin` directly: pnpm 12 reports
 
 ## Rules that matter
 
-- **The contract does not move here.** A link is `<base>#<id>.<AGE-SECRET-KEY-1…>`: `<id>` is 32 lower-case hex characters, the identity is an upper-case X25519 age identity. Files are age v1 binary at `shares/<id>.age`. Commits are `share: add <id>`, `share: revoke <id>` and, from the daily workflow, `share: expire <id>`. Change the contract in passwords-droid first.
+- **The contract does not move here.** A link is `<base>#<id>.<AGE-SECRET-KEY-1…>`: `<id>` is 32 lower-case hex characters, the identity is an upper-case X25519 age identity. Files are age v1 binary at `s/<id>.age`. Commits are `share: add <id>`, `share: revoke <id>` and, from the daily workflow, `share: expire <id>`. Change the contract in passwords-droid first.
 - **The key never leaves the fragment.** No request, log, storage or error message may contain it, and `app.js` clears `location.hash` with `history.replaceState` before it fetches anything.
 - **X25519 only.** Never accept a passphrase (`age -p`) or a post-quantum identity: the files are public, and the phone makes neither.
 - **No inline script or style, no third-party code.** The CSP `<meta>` in `index.html` allows only `'self'`. Keep `referrer` `no-referrer` and robots `noindex`.
 - **Vendor typage, never edit the bundle.** `vendor/age-encryption-<version>.js` comes from `scripts/vendor.mjs` and the version in `package.json`; `just ci` fails when it differs. Bump the version, run `just vendor`, and change the import in `app.js` (a test checks that the import matches).
 - **The look is puente's.** The tokens in `style.css` are copied from puente's `web-extension/theme.css`; change them there first.
-- **This repository is public.** Never commit a real share, a key, a token, an email address or a log from a real store. `shares/` holds only `.gitkeep` here; tests make their own identities.
+- **This repository is public.** Never commit a real share, a key, a token, an email address or a log from a real store. `s/` holds only `.gitkeep` here; tests make their own identities.
