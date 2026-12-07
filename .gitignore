@@ -1,0 +1,6 @@
+node_modules/
+_site/
+
+# This repository is public: never commit keys or a real store.
+*.key
+.env

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Shared secret</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="compartir" class="glass">
+      <h1>Shared secret</h1>
+
+      <section id="loading" aria-live="polite">
+        <span class="loader">Decrypting</span>
+      </section>
+
+      <section id="ready" hidden>
+        <p>Someone shared this with you. It was decrypted in this browser; the key in the link was never sent anywhere.</p>
+        <pre id="secret" class="concealed"></pre>
+        <div class="actions">
+          <button id="reveal" type="button" aria-pressed="false">Reveal</button>
+          <button id="copy" type="button" class="primary">Copy</button>
+        </div>
+        <p id="copy-status" class="muted" aria-live="polite"></p>
+        <p class="muted">Keep it somewhere safe, then close this tab. The link works until the sender revokes it or it expires after a few days.</p>
+      </section>
+
+      <section id="missing" hidden>
+        <p class="notice">This share is gone.</p>
+        <p>The sender revoked it, or it expired. Ask them to share it again.</p>
+      </section>
+
+      <section id="failed" hidden>
+        <p id="failed-message" class="notice"></p>
+      </section>
+
+      <section id="empty" hidden>
+        <p>This page opens share links. A link carries its key after the <code>#</code>, so the key stays in your browser and the server only ever stores ciphertext.</p>
+        <p class="muted">Open the full link you were sent.</p>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/elpasaporte/compartir" rel="noreferrer">compartir</a>
+    </footer>
+  </body>
+</html>
