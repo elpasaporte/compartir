@@ -1,5 +1,7 @@
 # compartir: Spanish for "to share"
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 compartir is the static page on GitHub Pages that opens the one-off share links of [passwords-droid](https://github.com/elpasaporte/passwords-droid). It is one of the [elpasaporte](https://github.com/elpasaporte) tools, which bring a gopass password store to every device; the browser extension is [puente](https://github.com/elpasaporte/puente), and this page uses its glass look.
 
 ## How a share works
