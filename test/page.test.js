@@ -1,4 +1,4 @@
-// End to end: a share is encrypted the way passwords-droid makes one (age v1
+// End to end: a share is encrypted the way pasaporte-android makes one (age v1
 // binary, X25519, to a fresh identity), served from s/<id>.age, and
 // opened through app.js in the page from index.html.
 import { execFileSync } from "node:child_process";

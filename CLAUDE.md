@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## What this is
 
-The static GitHub Pages page that opens passwords-droid's share links. The link and file contract is fixed by passwords-droid (`ShareRepository` and `AgeShare`, and the "Share links" section of its CLAUDE.md, https://github.com/elpasaporte/passwords-droid); this page must stay byte-compatible with it. The README explains the contract and the setup.
+The static GitHub Pages page that opens pasaporte-android's share links. The link and file contract is fixed by pasaporte-android (`ShareRepository` and `AgeShare`, and the "Share links" section of its CLAUDE.md, https://github.com/elpasaporte/pasaporte-android); this page must stay byte-compatible with it. The README explains the contract and the setup.
 
 ## Commands: always `just`
 
@@ -20,7 +20,7 @@ The justfile calls the binaries in `node_modules/.bin` directly: pnpm 12 reports
 
 ## Rules that matter
 
-- **The contract does not move here.** A link is `<base>#<id>.<AGE-SECRET-KEY-1…>`: `<id>` is 32 lower-case hex characters, the identity is an upper-case X25519 age identity. Files are age v1 binary at `s/<id>.age`. Commits are `share: add <id>`, `share: revoke <id>` and, from the daily workflow, `share: expire <id>`. Change the contract in passwords-droid first.
+- **The contract does not move here.** A link is `<base>#<id>.<AGE-SECRET-KEY-1…>`: `<id>` is 32 lower-case hex characters, the identity is an upper-case X25519 age identity. Files are age v1 binary at `s/<id>.age`. Commits are `share: add <id>`, `share: revoke <id>` and, from the daily workflow, `share: expire <id>`. Change the contract in pasaporte-android first.
 - **The key never leaves the fragment.** No request, log, storage or error message may contain it, and `app.js` clears `location.hash` with `history.replaceState` before it fetches anything.
 - **X25519 only.** Never accept a passphrase (`age -p`) or a post-quantum identity: the files are public, and the phone makes neither.
 - **No inline script or style, no third-party code.** The CSP `<meta>` in `index.html` allows only `'self'`. Keep `referrer` `no-referrer` and robots `noindex`.

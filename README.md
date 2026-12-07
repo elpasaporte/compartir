@@ -2,7 +2,7 @@
 
 ![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
 
-compartir is the static page on GitHub Pages that opens the one-off share links of [passwords-droid](https://github.com/elpasaporte/passwords-droid). It is one of the [elpasaporte](https://github.com/elpasaporte) tools, which bring a gopass password store to every device; the browser extension is [puente](https://github.com/elpasaporte/puente), and this page uses its glass look.
+compartir is the static page on GitHub Pages that opens the one-off share links of [pasaporte-android](https://github.com/elpasaporte/pasaporte-android). It is one of the [elpasaporte](https://github.com/elpasaporte) tools, which bring a gopass password store to every device; the browser extension is [puente](https://github.com/elpasaporte/puente), and this page uses its glass look.
 
 ## How a share works
 
@@ -19,7 +19,7 @@ A browser never sends the fragment (everything after `#`) to a server, so GitHub
 2. In the repository's Settings → Pages, set Source to "GitHub Actions". The `pages` workflow deploys on every push to `main` and once a day.
 3. Make a fine-grained personal access token that sees only this repository, with the permission "Contents: read and write". Nothing else is needed.
 
-Then open passwords-droid's Settings → Sharing and fill in:
+Then open pasaporte-android's Settings → Sharing and fill in:
 
 | Setting            | Value                                                                                                                 |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -29,13 +29,13 @@ Then open passwords-droid's Settings → Sharing and fill in:
 | Folder             | `s` (the app's default)                                                                                               |
 | GitHub token       | the token from step 3 (Save, then Test to see that it may push)                                                       |
 
-passwords-droid builds in no address or repository: every value comes from these settings.
+pasaporte-android builds in no address or repository: every value comes from these settings.
 
 A new share works about a minute after it is made, once the Pages deploy finishes. A revoked share disappears after the same delay.
 
 ## Expiry
 
-The `pages` workflow runs every day at 03:23 UTC. It deletes each share committed more than 7 days ago with the message `share: expire <id>`, then deploys. passwords-droid stops listing a share after the same 7 days. Run `just expire <days>` to do the same by hand.
+The `pages` workflow runs every day at 03:23 UTC. It deletes each share committed more than 7 days ago with the message `share: expire <id>`, then deploys. pasaporte-android stops listing a share after the same 7 days. Run `just expire <days>` to do the same by hand.
 
 ## Security model
 
