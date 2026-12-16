@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## What this is
 
-The static GitHub Pages page that opens pasaporte-android's share links. The link and file contract is fixed by pasaporte-android (`ShareRepository` and `AgeShare`, and the "Share links" section of its CLAUDE.md, https://github.com/elpasaporte/pasaporte-android); this page must stay byte-compatible with it. The README explains the contract and the setup.
+The static GitHub Pages page that opens pasaporte-android's share links. The link and file contract is fixed by pasaporte-android (`ShareRepository` and `AgeShare`, and the "Share links" section of its CLAUDE.md, https://github.com/elpasaporte/pasaporte-android); this page must stay byte-compatible with it. The README explains the setup; `docs/design.md` explains the share flow, the expiry and the security model.
 
 ## Commands: always `just`
 
