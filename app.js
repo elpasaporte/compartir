@@ -1,4 +1,4 @@
-import { Decrypter } from "./vendor/age-encryption-0.3.1.js";
+import { Decrypter } from "./vendor/age-encryption-0.4.0.js";
 
 /** Where the shares live, relative to this page. */
 export const SHARES = "s/";

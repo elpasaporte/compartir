@@ -2,12 +2,12 @@
   "name": "compartir",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.31.0",
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "age-encryption": "0.3.1",
+    "@biomejs/biome": "2.6.12",
+    "age-encryption": "0.4.0",
     "esbuild": "0.28.2",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "vitest": "5.1.2"
   }
 }

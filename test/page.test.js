@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Encrypter, generateIdentity, identityToRecipient } from "age-encryption";
+import { Encrypter, generateX25519Identity, identityToRecipient } from "age-encryption";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { start } from "../app.js";
 
@@ -23,7 +23,7 @@ const hasAge = (() => {
 
 /** A share made with typage, the way AgeShare.seal makes one. */
 async function typageShare(text) {
-  const identity = (await generateIdentity()).toUpperCase();
+  const identity = (await generateX25519Identity()).toUpperCase();
   const encrypter = new Encrypter();
   encrypter.addRecipient(await identityToRecipient(identity));
   return { identity, ciphertext: await encrypter.encrypt(text) };
